@@ -1,0 +1,253 @@
+﻿@{
+    ViewData["Title"] = "About FormIQ";
+    ViewData["Description"] = "Learn how FormIQ is solving data access problems in the fitness industry.";
+}
+@{
+    Layout = "_Layout";
+}
+
+
+<div class="hero-section">
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-pill">🚀 World's First Open Fitness Dataset</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">FormIQ</span>
+                    </h1>
+                    <p class="hero-subtitle">Revolutionizing fitness research through community-driven data collection. Join researchers, athletes, and data scientists building the future of human performance.</p>
+                    <div class="hero-buttons">
+                        <a href="/Fitness/Submit" class="btn btn-primary btn-hero">
+                            <span class="btn-text">Submit Data</span>
+                            <span class="btn-icon">🏋️</span>
+                        </a>
+                        <a href="/Fitness/About" class="btn btn-outline-light btn-hero">
+                            <span class="btn-text">Learn More</span>
+                            <span class="btn-icon">→</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="stats-container">
+                    <div class="stats-grid">
+                        <div class="stat-card animate-stat" data-number="@ViewBag.TotalEntries">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-number" data-target="@ViewBag.TotalEntries">0</div>
+                            <div class="stat-label">Exercise Entries</div>
+                        </div>
+                        <div class="stat-card animate-stat" data-number="@ViewBag.UniqueUsers">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-number" data-target="@ViewBag.UniqueUsers">0</div>
+                            <div class="stat-label">Contributors</div>
+                        </div>
+                        <div class="stat-card animate-stat" data-number="@ViewBag.UniqueExercises">
+                            <div class="stat-icon">💪</div>
+                            <div class="stat-number" data-target="@ViewBag.UniqueExercises">0</div>
+                            <div class="stat-label">Unique Exercises</div>
+                        </div>
+                        <div class="stat-card animate-stat" data-number="100">
+                            <div class="stat-icon">🔓</div>
+                            <div class="stat-number" data-target="100">0</div>
+                            <div class="stat-label">% Open Source</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="features-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title">Powering the Future of Fitness</h2>
+                <p class="section-subtitle">Real data from real workouts, driving real breakthroughs</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h4>AI & Machine Learning</h4>
+                    <p>Train smarter fitness algorithms with comprehensive workout data</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🔬</div>
+                    <h4>Research & Science</h4>
+                    <p>Support university studies on human performance and injury prevention</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h4>Global Impact</h4>
+                    <p>Open source data accessible to researchers worldwide</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="recent-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="section-header">
+                    <h3>Recent Contributions</h3>
+                    <p>Live data from our growing community</p>
+                </div>
+                @{
+                    var recentEntries = ViewBag.RecentEntries as IEnumerable<FormIQ.Models.ExerciseEntry>;
+                }
+                @if (recentEntries != null && recentEntries.Any())
+                {
+                    <div class="data-table-wrapper">
+                        <table class="table data-table">
+                            <thead>
+                                <tr>
+                                    <th>Exercise</th>
+                                    <th>Category</th>
+                                    <th>Sets</th>
+                                    <th>RPE</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var entry in recentEntries)
+                                {
+                                    <tr class="data-row">
+                                        <td class="exercise-name">@entry.ExerciseName</td>
+                                        <td><span class="category-badge">@entry.ExerciseCategory</span></td>
+                                        <td><span class="sets-badge">@entry.Sets</span></td>
+                                        <td><span class="rpe-badge">@(entry.PerceivedExertion?.ToString() ?? "N/A")</span></td>
+                                        <td class="time-stamp">@entry.CreatedAt.ToString("MMM dd, HH:mm")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <div class="empty-icon">🎯</div>
+                        <h4>Be the Pioneer</h4>
+                        <p>Help us launch the world's first comprehensive fitness dataset</p>
+                        <a href="/Fitness/Submit" class="btn btn-primary btn-lg">Submit First Exercise</a>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-4">
+                <div class="sidebar-card">
+                    <h5>🎯 Why Join FormIQ?</h5>
+                    <div class="benefit-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">📊</div>
+                            <div class="benefit-text">Advance fitness science</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🤖</div>
+                            <div class="benefit-text">Power AI innovation</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🔬</div>
+                            <div class="benefit-text">Support research</div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">🔒</div>
+                            <div class="benefit-text">100% anonymous</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h5>📈 Quick Actions</h5>
+                    <div class="action-buttons">
+                        <a href="/Fitness/Submit" class="btn btn-primary btn-block">Submit Data</a>
+                        <a href="/Fitness/Export" class="btn btn-outline-primary btn-block">Export Dataset</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 100px 0;
+        margin-top: -56px;
+        padding-top: 156px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .stat-card {
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    .card {
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border-radius: 15px;
+    }
+
+    .card-header {
+        background: #f8f9fa;
+        border-bottom: none;
+        border-radius: 15px 15px 0 0 !important;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(0,123,255,0.1);
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".stat-number").forEach(function (el) {
+            let target = parseInt(el.dataset.target);
+            let count = 0;
+            let step = Math.ceil(target / 100);
+
+            let interval = setInterval(() => {
+                count += step;
+                if (count >= target) {
+                    el.textContent = target;
+                    clearInterval(interval);
+                } else {
+                    el.textContent = count;
+                }
+            }, 20);
+        });
+    });
+</script>

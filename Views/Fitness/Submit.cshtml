@@ -1,0 +1,252 @@
+﻿@model FormIQ.Models.ExerciseEntryViewModel
+@{
+    ViewData["Title"] = "About FormIQ";
+    ViewData["Description"] = "Learn how FormIQ is solving data access problems in the fitness industry.";
+}
+@{
+    Layout = "_Layout";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">🏋️ Submit Exercise Data</h3>
+                    <small>Help build the world's first open fitness dataset</small>
+                </div>
+
+                <div class="card-body">
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    <form asp-action="Submit" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Exercise Information -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="ExerciseName" class="form-label"></label>
+                                <input asp-for="ExerciseName" class="form-control" placeholder="e.g., Barbell Back Squat" />
+                                <span asp-validation-for="ExerciseName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ExerciseCategory" class="form-label"></label>
+                                <select asp-for="ExerciseCategory" class="form-select">
+                                    <option value="">Select Category</option>
+                                    @foreach (var category in ExerciseEntryViewModel.ExerciseCategories)
+                                    {
+                                        <option value="@category">@category</option>
+                                    }
+                                </select>
+                                <span asp-validation-for="ExerciseCategory" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="ExerciseType" class="form-label"></label>
+                                <select asp-for="ExerciseType" class="form-select">
+                                    <option value="">Select Type</option>
+                                    @foreach (var type in ExerciseEntryViewModel.ExerciseTypes)
+                                    {
+                                        <option value="@type">@type</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Equipment" class="form-label"></label>
+                                <input asp-for="Equipment" class="form-control" placeholder="e.g., Barbell, Dumbbells" />
+                            </div>
+                        </div>
+
+                        <!-- Performance Data -->
+                        <h5 class="mt-4 mb-3">Performance Data</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="Sets" class="form-label"></label>
+                                <input asp-for="Sets" type="number" class="form-control" min="1" max="20" />
+                                <span asp-validation-for="Sets" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="RepsPerSet" class="form-label"></label>
+                                <input asp-for="RepsPerSet" class="form-control" placeholder="10,8,6,5" />
+                                <small class="form-text text-muted">Comma-separated</small>
+                                <span asp-validation-for="RepsPerSet" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="WeightPerSet" class="form-label"></label>
+                                <input asp-for="WeightPerSet" class="form-control" placeholder="135,145,155,165" />
+                                <small class="form-text text-muted">Comma-separated (lbs/kg)</small>
+                                <span asp-validation-for="WeightPerSet" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="RestTimeBetweenSets" class="form-label"></label>
+                                <input asp-for="RestTimeBetweenSets" type="number" class="form-control" min="0" max="600" />
+                                <small class="form-text text-muted">Seconds</small>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="PerceivedExertion" class="form-label"></label>
+                                <select asp-for="PerceivedExertion" class="form-select">
+                                    <option value="">Select RPE</option>
+                                    @for (int i = 1; i <= 10; i++)
+                                    {
+                                        <option value="@i">@i @(i <= 3 ? "(Easy)" : i <= 6 ? "(Moderate)" : i <= 8 ? "(Hard)" : "(Max Effort)")</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="FormRating" class="form-label"></label>
+                                <select asp-for="FormRating" class="form-select">
+                                    <option value="">Rate Form</option>
+                                    <option value="1">1 (Poor)</option>
+                                    <option value="2">2 (Fair)</option>
+                                    <option value="3">3 (Good)</option>
+                                    <option value="4">4 (Very Good)</option>
+                                    <option value="5">5 (Excellent)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Context Data -->
+                        <h5 class="mt-4 mb-3">Context (Optional but Valuable!)</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="EnergyLevelPreWorkout" class="form-label"></label>
+                                <select asp-for="EnergyLevelPreWorkout" class="form-select">
+                                    <option value="">Select Energy</option>
+                                    @for (int i = 1; i <= 10; i++)
+                                    {
+                                        <option value="@i">@i @(i <= 3 ? "(Low)" : i <= 7 ? "(Moderate)" : "(High)")</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="SleepHoursPreviousNight" class="form-label"></label>
+                                <input asp-for="SleepHoursPreviousNight" type="number" class="form-control" min="0" max="12" step="0.5" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="StressLevel" class="form-label"></label>
+                                <select asp-for="StressLevel" class="form-select">
+                                    <option value="">Select Stress</option>
+                                    @for (int i = 1; i <= 10; i++)
+                                    {
+                                        <option value="@i">@i @(i <= 3 ? "(Low)" : i <= 7 ? "(Moderate)" : "(High)")</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Demographics (show if not previously collected) -->
+                        <h5 class="mt-4 mb-3">About You (One-time, Anonymous)</h5>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="AgeRange" class="form-label"></label>
+                                <select asp-for="AgeRange" class="form-select">
+                                    <option value="">Select Age Range</option>
+                                    @foreach (var age in ExerciseEntryViewModel.AgeRanges)
+                                    {
+                                        <option value="@age">@age</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label"></label>
+                                <select asp-for="Gender" class="form-select">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                    <option value="Prefer not to say">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="ExperienceLevel" class="form-label"></label>
+                                <select asp-for="ExperienceLevel" class="form-select">
+                                    <option value="">Select Experience</option>
+                                    @foreach (var level in ExerciseEntryViewModel.ExperienceLevels)
+                                    {
+                                        <option value="@level">@level</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PrimaryGoals" class="form-label"></label>
+                                <select asp-for="PrimaryGoals" class="form-select">
+                                    <option value="">Select Primary Goal</option>
+                                    @foreach (var goal in ExerciseEntryViewModel.PrimaryGoalsList)
+                                    {
+                                        <option value="@goal">@goal</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label"></label>
+                            <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Any additional notes about this exercise or workout..."></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                🚀 Submit Data & Contribute to Science
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                Your data is anonymized and will help researchers understand human performance.
+                                <a href="/Fitness/About">Learn more about this project</a>
+                            </small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: none;
+        border-radius: 10px;
+    }
+
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        border: none;
+        border-radius: 8px;
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(45deg, #0b5ed7, #520dc2);
+    }
+
+    h5 {
+        color: #495057;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 5px;
+    }
+</style>
